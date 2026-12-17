@@ -116,44 +116,66 @@ button.ProjectsShowcaseButton.SelectedButton {
   background-color: rgb(0, 200, 0);
 }
 
-div#ProjectLinksContainer {
+div#ProjectEntryContainer {
   max-width: 1000px;
   margin: auto;
 }
 
-a.ProjectLink {
-  margin: 25px;
-  color:rgb(0, 100, 0);
-}
-
-div.ProjectLinkContainer {
+div.ProjectEntry {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  background-color: white;
+  /* flex-wrap: wrap; */
+  /* align-items: stretch; */
+  margin: 25px;
+  border: 25px, solid, rgb(0, 75, 0);
 }
 
-div.ProjectLinkContainer:hover {
+/* div.ProjectEntry:hover {
   background-color: #00ff00;
-}
+} */
 
-div.ProjectLinkContainer img {
+/* div.ProjectEntry img {
   width: 25%;
   background-color: rgb(0, 100, 0);
   border: 5px, solid, rgb(0, 100, 0);
-}
+} */
 
-div.ProjectTextContainer {
+div.ProjectEntry div.TitleAndLinksContainer {
   padding: 25px;
-  flex: 1;
+  width: 25%;
+  background-color: rgb(0, 75, 0);
 }
 
-div.ProjectTextContainer h3 {
+div.TitleAndLinksContainer nav a {
+  display: block;
+  margin-bottom: 1em;
+}
+
+
+/* div.ProjectEntry h3 {
   margin: 0px 0px 25px 0px;
 }
 
-div.ProjectTextContainer p {
+div.ProjectEntry p {
   margin: 0;
+} */
+
+div.ProjectEntry div.DescriptionAndTagsContainer {
+  padding: 25px;
+  width: 75%;
+  background-color: rgb(0, 100, 0);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+div.DescriptionAndTagsContainer p {
+  text-align: left;
+  margin: 0;
+}
+
+div.DescriptionAndTagsContainer div.Tags {
+  display: flex;
 }
 
 figure img {
