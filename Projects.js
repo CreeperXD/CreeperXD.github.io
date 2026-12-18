@@ -31,11 +31,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/floppy-disk-orienteering",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Floppy Disk Orienteering.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -49,11 +44,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/laksa-mana",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/laksa mana.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -67,11 +57,6 @@ const Projects = [
                 URL: "https://crimson-surge-games.itch.io/time-mage",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Time Mage.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -85,11 +70,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/ministry-of-spinning",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Ministry of Spinning.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -152,11 +132,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/preys-in-what-where-is-this",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/PIWWIT.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -196,17 +171,12 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/jiangshi",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Jiangshi.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
     {
         Name: "GoGoDino Fun Zone",
-        Description: "GoGoDino in a Roblox experience.",
+        Description: "GoGoDino in a Roblox experience. I implemented most of the functionalities of this Roblox experience as an intern at LusoLab Games Studio",
         ImagePath: "assets/images/GoGoDino Fun Zone/icon.webp",
         Tags: [ProjectTags.GAME, ProjectTags.ROBLOX, ProjectTags.TEAM, ProjectTags.PROUD],
         Hyperlinks: [
@@ -214,26 +184,15 @@ const Projects = [
                 URL: "https://www.roblox.com/games/93469484232713/Gogodino-Fun-Zone",
                 Text: "Play on Roblox",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/GoGoDino Fun Zone.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
     {
         Name: "WebAR Model Displayer",
-        Description: "Scan a QR code to display a model on it.",
-        ImagePath: "assets/images/WebAR Model Displayer/thumbnail.jpeg",
+        Description: "Scan the QR code to enter a website, where scanning the same QR code displays an animated model. This is a small project I worked on as an intern at LusoLab Games Studio.",
+        ImagePath: "projects/WebAR Model Displayer/mind-ar/PortfolioDemoQR.png",
         Tags: [ProjectTags.NOT_GAME, ProjectTags.SOLO],
-        Hyperlinks: [
-            {
-                URL: "projects/WebAR Model Displayer/index.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
-            }
-        ]
+        Hyperlinks: []
     },
     {
         Name: "Defender",
@@ -245,11 +204,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/defender",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Defender.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -263,11 +217,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/rolling-knight",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Rolling Knight.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -281,11 +230,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/dive-and-scavenge",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Dive and Scavenge.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -299,11 +243,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/into-the-hole",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Into the Hole.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -317,11 +256,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/uncover",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Uncover.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     },
@@ -335,11 +269,6 @@ const Projects = [
                 URL: "https://creeperxd.itch.io/rebels-of-the-order",
                 Text: "Play on itch.io",
                 ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Rebels of the Order.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
             }
         ]
     }
