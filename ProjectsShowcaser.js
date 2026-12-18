@@ -1,43 +1,6 @@
-// import Project, {ProjectType} from "./Project.js";
-// import ProjectsList from "./ProjectsList.js";
-// import ValueIsInEnum from "./ValueIsInEnum.js";
+import Projects from "./Projects.js";
 
 
-
-// // JavaScript does not have enum
-// const ProjectCategory = Object.freeze({
-//     PROUD_OF_THIS: "ProudOfThisProject",
-//     GAME: "GameProject",
-//     NOT_GAME: "Not-gameProject"
-// });
-
-
-
-const Projects = [
-    {
-        Name: "Shiplogging",
-        Description: "Play as a worker at a signal station, recording some information about passing ships by communicating with them using international maritime signal flags.",
-        ImagePath: "assets/images/Shiplogging/cover_image_630_500.png",
-        Tags: ["Game", "Godot", "Solo"],
-        Hyperlinks: [
-            {
-                URL: "https://ldjam.com/events/ludum-dare/59/shiplogging",
-                Text: "Ludum Dare Jam entry",
-                ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "https://creeperxd.itch.io/shiplogging",
-                Text: "Play on itch.io",
-                ShouldOpenInNewWindow: true
-            },
-            {
-                URL: "projects/Shiplogging.html",
-                Text: "How I made this",
-                ShouldOpenInNewWindow: false
-            }
-        ]
-    }
-]
 
 const ProjectEntryContainer = document.getElementById("ProjectEntryContainer");
 const ProudOfTheseButton = document.getElementById("ProudOfThese");
