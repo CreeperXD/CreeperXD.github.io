@@ -1,4 +1,5 @@
 import Projects from "./Projects.js";
+import * as ProjectTags from "./ProjectTags.js";
 
 
 
@@ -105,19 +106,19 @@ function RegisterOnClickEvent(Button, Listener) {
 
 // Todo: replace these buttons with checkboxes
 function OnProudOfTheseButtonClicked() {
-    ShowProjectsWithTags(["Proud of this"]);
+    ShowProjectsWithTags([ProjectTags.PROUD]);
     HighlightClickedButton(ProudOfTheseButton);
 }
 
 
 function OnGamesButtonClicked() {
-    ShowProjectsWithTags(["Game"]);
+    ShowProjectsWithTags([ProjectTags.GAME]);
     HighlightClickedButton(GamesButton);
 }
 
 
 function OnNotGamesButtonClicked() {
-    ShowProjectsWithTags(["Not game"]);
+    ShowProjectsWithTags([ProjectTags.NOT_GAME]);
     HighlightClickedButton(NotGamesButton);
 }
 
