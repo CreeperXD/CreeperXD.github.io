@@ -4,6 +4,24 @@ import * as ProjectTags from "./ProjectTags.js";
 
 const Projects = [
     {
+        Name: "F(e)ast",
+        Description: "Play as an alien trying to eat as much produce as possible in 20 seconds.",
+        ImagePath: "assets/images/F(e)ast/CoverImage.png",
+        Tags: [ProjectTags.GAME, ProjectTags.UNREAL, ProjectTags.SOLO, ProjectTags.PROUD],
+        Hyperlinks: [
+            {
+                URL: "https://creeperxd.itch.io/feast",
+                Text: "Play on itch.io",
+                ShouldOpenInNewWindow: true
+            },
+            {
+                URL: "projects/F(e)ast.html",
+                Text: "How I made this",
+                ShouldOpenInNewWindow: false
+            }
+        ]
+    },
+    {
         Name: "Floppy Disk Orienteering",
         Description: "Navigate your way in a forest to collect floppy disks, but you are only given a map and compass.",
         ImagePath: "assets/images/Floppy Disk Orienteering/cover_image.png",

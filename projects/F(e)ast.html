@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width = device-width, initial-scale = 1.0">
+        <title>F(e)ast</title>
+        <link rel="stylesheet" type="text/css" href="/styles.css">
+        <script src="/HeaderAndFooterLoader.js" defer></script>
+        <script src="/SetupArticleAnchors.js" defer></script>
+    </head>
+    <body>
+        <header>
+            Something went wrong
+        </header>
+        <main>
+            <h2>How I made F(e)ast</h2>
+            <h3>Game concept</h3>
+            <p>
+                The 4 optional themes of this jam are "The end of the world is kind of nice", "Double or quits", "You are what you eat", and "Out of order".
+                As suggested by the jam name, the gameplay must last at most 20 seconds.
+                Inspired by the snake game, I decided to make something similar to it, just with an alien instead of a snake, and food will give various effects and score instead of simply enlongating the snake with a score representing its length.
+                This fits the "You are what you eat" theme.
+            </p>
+            <h3>Implementation</h3>
+            <p>
+                I decided to use Unreal as my game engine to increase my proficiency with it.
+                Unbeknownst to me right until I am about to make the submission, Unreal 5.7.4 does not support building for web, which is unfortunate since the game is required to be playable on web to be an eligible submision.
+            </p>
+            <h4>Player movement</h4>
+            <p>
+                I wanted the player to control a character that always move forward by changing where it looks from a third-person perspective.
+                In the <a href="https://dev.epicgames.com/documentation/unreal-engine/characters-in-unreal-engine">character</a> class of the <a href="https://dev.epicgames.com/documentation/unreal-engine/third-person-template-in-unreal-engine">Third Person template</a>, I simply disabled the handling of jump and move <a href="https://dev.epicgames.com/documentation/unreal-engine/input-overview-in-unreal-engine?application_version=5.7#input-actions">action</a>s, and add movement towards the character's forward direction every tick.
+            </p>
+            <h4>Produce</h4>
+            <p>
+                This is what I decided to name the foods.
+            </p>
+            <p>
+                Each produce will simply destroy self when colliding with player, though it could have played a particle effect before destruction.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code1.png">
+                <figcaption>Image showing code for the function in the produce class that is called when colliding with player.</figcaption>
+            </figure>
+            <p>
+                To make various produces, I first thought to make them inherit from a base produce class, but then I feel like it would get tedious as more produces are added, so I decided to use a data-driven approach instead.
+                I am not familiar with it in Unreal, so I followed <a href="https://dev.epicgames.com/documentation/unreal-engine/coder-05-manage-item-and-data-in-an-unreal-engine-game">this tutorial</a> on making them.
+                Some data from the tutorial are kept as I thought I may be using them in the future, though as of now they are unused.
+                The relevant produce data are its score, whether it is lethal, types and durations of status effects, as well as its static mesh that is stored in a data asset.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code2.png">
+                <figcaption>Image showing code for status effect data.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/images/F(e)ast/code3.png">
+                <figcaption>Image showing the produce data table.</figcaption>
+            </figure>
+            <p>
+                I decided to spawn produces on the locations of <a href="https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine">actor</a>s in a list for simplicity.
+                I wanted to do that in the <a href="https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine#gamemodes">game mode</a> class, but it is only instantiated in when the game is running, meaning I can not assign the actors used for their location.
+                Therefore, I created a produce spawner class so I can place it in the <a href="https://dev.epicgames.com/documentation/unreal-engine/levels-in-unreal-engine">level</a> and assign said actors in it.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code4.png">
+                <figcaption>Image showing the line of code in the game mode class to reference the placed spawner.</figcaption>
+            </figure>
+            <p>
+                After getting the reference to the produce spawner in the game mode class, I can finally spawn the produces, which are also populated with the data that is randomly selected from the data table.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code5.png">
+                <figcaption>Image showing code for the function in the produce spawner class for spawning produces.</figcaption>
+            </figure>
+            <p>
+                When a produce collided with the player, its data will be processed in the game mode.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code6.png">
+                <figcaption>Image showing the code in the game mode class for binding the spawned produces' delegate.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/images/F(e)ast/code7.png">
+                <figcaption>Image showing code for the function in the game mode class bound to a produce's delegate.</figcaption>
+            </figure>
+            <h4>Gameplay loop</h4>
+            <p>
+                For simplicity, I want the entire game to take place in 1 level only.
+                \When the play button is pressed, the 20 second timer is started.
+                When the timer is up or a lethal fruit is eaten, the game is ended.
+                I want the player to be able to look around for a few seconds before the main menu is up again, since I decided the lethal fruit is durian and I thought it would be funny for the player to see the character stuffed with it if eaten.
+            </p>
+            <p>
+                I first used a <a href="https://dev.epicgames.com/documentation/unreal-engine/gameplay-timers-in-unreal-engine">timer</a> that will call the function to end the game with a 20 second delay.
+                While it works fine functionally, when it comes to actually displaying the remaining time, I would need to <a href="https://dev.epicgames.com/documentation/unreal-engine/gameplay-timers-in-unreal-engine#elapsedandremainingtime">check it</a> every tick, which I feel is excessive as I only wanted to display whole seconds only.
+                Thankfully, since the timer can be set to repeat indefinitely, I set it to repeat every second, and store the remaining time in a variable instead, which can be subtracted by 1 via the function the timer will call.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code8.png">
+                <figcaption>Image showing code in the game mode class for setting the game timer.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/images/F(e)ast/code9.png">
+                <figcaption>Image showing code for the function in the game mode class that is called every second the game timer is still active.</figcaption>
+            </figure>
+            <p>
+                When the game is ended, the character is frozen, but the player can still look around for a few seconds before being unable to do so.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code10.png">
+                <figcaption>Image showing code for the functions in the game mode class that is called when the game is ended.</figcaption>
+            </figure>
+            <p>
+                The previously spawned produces are stored in an array, so when starting another game, the array is cleared along with said produces before spawning the next produces.
+                However, emptying the array after destroying all produces does not seem to work as repeated games will eventually lead to a C++ access violation exception.
+                Instead, I loop through the array and remove the produce's entry after destroying it.
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code11.png">
+                <figcaption>Image showing code in the game mode class for clearing previously spawned produces.</figcaption>
+            </figure>
+            <h4>Status effects</h4>
+            <p>
+                I wanted some produces to inflict status effects that may or may not help the player.
+                When the player gets a status effect they already have, I wanted its duration to be extended.
+            </p>
+            <p>
+                There are only 3 status effects, those being swiftness, slowness, and double score.
+            </p>
+            <p>
+                All status effects will have their own timer.
+                Similar to how I approached gameplay timer, I first made the timer delay for a status effect's duration, which I later changed to repeat every second instead with a variable that stores the remaining duration.
+                This trvialises the extension of a status effect's duration, as I just need to add the extra duration to the remaining duration, which would need a workaround if I use only the timer.
+                If the timer is not active, before activating the timer, the “applying” code is called, which in the case of swiftness effect multiplies the character walk speed by a multiplier greater than 1.
+                When removing the status effect, before clearing the timer, the “removing” code is called, which in the case of swiftness effect multiplies the character walk speed by 1 over the same multiplier (same as dividing by the multiplier).
+            </p>
+            <figure>
+                <img src="/assets/images/F(e)ast/code12.png">
+                <figcaption>Image showing code for the function in the character class that will apply the swiftness effect.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/images/F(e)ast/code13.png">
+                <figcaption>Image showing code for the function in the character class that is called every second the swiftness effect is still active.</figcaption>
+            </figure>
+            <figure>
+                <img src="/assets/images/F(e)ast/code14.png">
+                <figcaption>Image showing code for the function in the character class that will remove the swiftness effect.</figcaption>
+            </figure>
+        </main>
+        <footer>
+            Something went wrong
+        </footer>
+    </body>
+</html>
